@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V2Board 用户中心</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 登录页面 -->
+        <div id="login-page" class="page active">
+            <div class="login-container">
+                <div class="login-card">
+                    <div class="login-header">
+                        <h1>V2Board 用户中心</h1>
+                        <p>欢迎回来，请登录您的账户</p>
+                    </div>
+                    <form id="login-form" class="login-form">
+                        <div class="form-group">
+                            <label for="login-email">邮箱地址</label>
+                            <input type="email" id="login-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">密码</label>
+                            <input type="password" id="login-password" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">登录</button>
+                    </form>
+                    <div class="login-footer">
+                        <p>还没有账户？ <a href="#" onclick="showPage('register-page')">立即注册</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 注册页面 -->
+        <div id="register-page" class="page">
+            <div class="login-container">
+                <div class="login-card">
+                    <div class="login-header">
+                        <h1>创建账户</h1>
+                        <p>注册新账户，开始使用V2Board服务</p>
+                    </div>
+                    <form id="register-form" class="login-form">
+                        <div class="form-group">
+                            <label for="register-email">邮箱地址</label>
+                            <input type="email" id="register-email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-password">密码</label>
+                            <input type="password" id="register-password" name="password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-confirm-password">确认密码</label>
+                            <input type="password" id="register-confirm-password" name="confirm_password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="register-invite-code">邀请码（可选）</label>
+                            <input type="text" id="register-invite-code" name="invite_code">
+                        </div>
+                        <button type="submit" class="btn btn-primary">注册</button>
+                    </form>
+                    <div class="login-footer">
+                        <p>已有账户？ <a href="#" onclick="showPage('login-page')">立即登录</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 主应用页面 -->
+        <div id="main-app" class="page">
+            <!-- 导航栏 -->
+            <nav class="navbar">
+                <div class="navbar-brand">
+                    <h2>V2Board 用户中心</h2>
+                </div>
+                <div class="navbar-menu">
+                    <a href="#" onclick="showPage('dashboard')" class="nav-link active" data-page="dashboard">
+                        <i class="fas fa-tachometer-alt"></i> 仪表盘
+                    </a>
+                    <a href="#" onclick="showPage('profile')" class="nav-link" data-page="profile">
+                        <i class="fas fa-user"></i> 个人中心
+                    </a>
+                    <a href="#" onclick="showPage('invite')" class="nav-link" data-page="invite">
+                        <i class="fas fa-user-plus"></i> 我的邀请
+                    </a>
+                    <a href="#" onclick="showPage('docs')" class="nav-link" data-page="docs">
+                        <i class="fas fa-book"></i> 使用文档
+                    </a>
+                    <a href="#" onclick="showPage('orders')" class="nav-link" data-page="orders">
+                        <i class="fas fa-shopping-cart"></i> 我的订单
+                    </a>
+                    <a href="#" onclick="showPage('traffic')" class="nav-link" data-page="traffic">
+                        <i class="fas fa-chart-line"></i> 流量明细
+                    </a>
+                </div>
+                <div class="navbar-user">
+                    <div class="user-menu">
+                        <span id="user-email">user@example.com</span>
+                        <button onclick="logout()" class="btn btn-outline">退出登录</button>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- 页面内容区域 -->
+            <main class="main-content">
+                <!-- 仪表盘页面 -->
+                <div id="dashboard" class="content-page active">
+                    <div class="page-header">
+                        <h1>仪表盘</h1>
+                        <p>欢迎回来，这里是您的账户概览</p>
+                    </div>
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-server"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>剩余流量</h3>
+                                <p id="remaining-traffic">-- GB</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>到期时间</h3>
+                                <p id="expire-date">--</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>邀请人数</h3>
+                                <p id="invite-count">--</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>订单数量</h3>
+                                <p id="order-count">--</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="dashboard-chart">
+                        <h3>流量使用趋势</h3>
+                        <div id="traffic-chart" class="chart-container">
+                            <canvas id="traffic-canvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 个人中心页面 -->
+                <div id="profile" class="content-page">
+                    <div class="page-header">
+                        <h1>个人中心</h1>
+                        <p>管理您的个人信息和账户设置</p>
+                    </div>
+                    <div class="profile-container">
+                        <div class="profile-card">
+                            <h3>基本信息</h3>
+                            <form id="profile-form">
+                                <div class="form-group">
+                                    <label for="profile-email">邮箱地址</label>
+                                    <input type="email" id="profile-email" name="email" readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-username">用户名</label>
+                                    <input type="text" id="profile-username" name="username">
+                                </div>
+                                <div class="form-group">
+                                    <label for="profile-phone">手机号码</label>
+                                    <input type="tel" id="profile-phone" name="phone">
+                                </div>
+                                <button type="submit" class="btn btn-primary">保存更改</button>
+                            </form>
+                        </div>
+                        <div class="profile-card">
+                            <h3>修改密码</h3>
+                            <form id="password-form">
+                                <div class="form-group">
+                                    <label for="current-password">当前密码</label>
+                                    <input type="password" id="current-password" name="current_password" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-password">新密码</label>
+                                    <input type="password" id="new-password" name="new_password" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="confirm-password">确认新密码</label>
+                                    <input type="password" id="confirm-password" name="confirm_password" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">修改密码</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 我的邀请页面 -->
+                <div id="invite" class="content-page">
+                    <div class="page-header">
+                        <h1>我的邀请</h1>
+                        <p>邀请好友使用V2Board服务</p>
+                    </div>
+                    <div class="invite-container">
+                        <div class="invite-card">
+                            <h3>邀请链接</h3>
+                            <div class="invite-link-container">
+                                <input type="text" id="invite-link" readonly>
+                                <button onclick="copyInviteLink()" class="btn btn-outline">复制链接</button>
+                            </div>
+                            <p class="invite-description">分享此链接给您的朋友，他们注册后您将获得奖励</p>
+                        </div>
+                        <div class="invite-stats">
+                            <h3>邀请统计</h3>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-label">总邀请人数</span>
+                                    <span class="stat-value" id="total-invites">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">本月邀请</span>
+                                    <span class="stat-value" id="monthly-invites">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">获得奖励</span>
+                                    <span class="stat-value" id="invite-rewards">0 元</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="invite-list">
+                            <h3>邀请记录</h3>
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>被邀请人</th>
+                                            <th>注册时间</th>
+                                            <th>状态</th>
+                                            <th>奖励</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="invite-list-tbody">
+                                        <tr>
+                                            <td colspan="4" class="no-data">暂无邀请记录</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 使用文档页面 -->
+                <div id="docs" class="content-page">
+                    <div class="page-header">
+                        <h1>使用文档</h1>
+                        <p>了解如何使用V2Board服务</p>
+                    </div>
+                    <div class="docs-container">
+                        <div class="docs-sidebar">
+                            <ul class="docs-nav">
+                                <li><a href="#getting-started" class="docs-link active">快速开始</a></li>
+                                <li><a href="#clients" class="docs-link">客户端配置</a></li>
+                                <li><a href="#subscription" class="docs-link">订阅管理</a></li>
+                                <li><a href="#troubleshooting" class="docs-link">常见问题</a></li>
+                            </ul>
+                        </div>
+                        <div class="docs-content">
+                            <section id="getting-started" class="docs-section active">
+                                <h2>快速开始</h2>
+                                <p>欢迎使用V2Board服务！以下是快速上手指南：</p>
+                                <ol>
+                                    <li>购买订阅套餐</li>
+                                    <li>下载并安装客户端</li>
+                                    <li>配置客户端连接</li>
+                                    <li>开始使用服务</li>
+                                </ol>
+                            </section>
+                            <section id="clients" class="docs-section">
+                                <h2>客户端配置</h2>
+                                <p>支持多种客户端，包括：</p>
+                                <ul>
+                                    <li>V2RayN (Windows)</li>
+                                    <li>V2RayX (macOS)</li>
+                                    <li>V2RayNG (Android)</li>
+                                    <li>Shadowrocket (iOS)</li>
+                                </ul>
+                            </section>
+                            <section id="subscription" class="docs-section">
+                                <h2>订阅管理</h2>
+                                <p>您可以在个人中心查看和管理您的订阅：</p>
+                                <ul>
+                                    <li>查看剩余流量</li>
+                                    <li>查看到期时间</li>
+                                    <li>续费订阅</li>
+                                    <li>升级套餐</li>
+                                </ul>
+                            </section>
+                            <section id="troubleshooting" class="docs-section">
+                                <h2>常见问题</h2>
+                                <h3>Q: 无法连接服务器？</h3>
+                                <p>A: 请检查网络连接和客户端配置是否正确。</p>
+                                <h3>Q: 流量消耗过快？</h3>
+                                <p>A: 请检查是否有其他应用在使用网络，或考虑升级套餐。</p>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 我的订单页面 -->
+                <div id="orders" class="content-page">
+                    <div class="page-header">
+                        <h1>我的订单</h1>
+                        <p>查看和管理您的订单</p>
+                    </div>
+                    <div class="orders-container">
+                        <div class="orders-filters">
+                            <select id="order-status-filter" class="form-select">
+                                <option value="">全部状态</option>
+                                <option value="pending">待支付</option>
+                                <option value="paid">已支付</option>
+                                <option value="cancelled">已取消</option>
+                            </select>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>订单号</th>
+                                        <th>套餐名称</th>
+                                        <th>金额</th>
+                                        <th>状态</th>
+                                        <th>创建时间</th>
+                                        <th>操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orders-tbody">
+                                    <tr>
+                                        <td colspan="6" class="no-data">暂无订单记录</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 流量明细页面 -->
+                <div id="traffic" class="content-page">
+                    <div class="page-header">
+                        <h1>流量明细</h1>
+                        <p>查看您的流量使用情况</p>
+                    </div>
+                    <div class="traffic-container">
+                        <div class="traffic-summary">
+                            <div class="traffic-card">
+                                <h3>本月使用</h3>
+                                <div class="traffic-usage">
+                                    <span class="usage-amount" id="monthly-usage">0 GB</span>
+                                    <span class="usage-total">/ 100 GB</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" id="usage-progress"></div>
+                                </div>
+                            </div>
+                            <div class="traffic-card">
+                                <h3>剩余流量</h3>
+                                <div class="traffic-remaining">
+                                    <span class="remaining-amount" id="remaining-traffic-detail">100 GB</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="traffic-chart-container">
+                            <h3>流量使用趋势</h3>
+                            <div class="chart-container">
+                                <canvas id="traffic-detail-chart"></canvas>
+                            </div>
+                        </div>
+                        <div class="traffic-details">
+                            <h3>详细记录</h3>
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>日期</th>
+                                            <th>上传流量</th>
+                                            <th>下载流量</th>
+                                            <th>总流量</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="traffic-details-tbody">
+                                        <tr>
+                                            <td colspan="4" class="no-data">暂无流量记录</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- 加载提示 -->
+    <div id="loading" class="loading hidden">
+        <div class="loading-spinner"></div>
+        <p>加载中...</p>
+    </div>
+
+    <!-- 消息提示 -->
+    <div id="message" class="message hidden">
+        <span id="message-text"></span>
+        <button onclick="hideMessage()" class="message-close">&times;</button>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>

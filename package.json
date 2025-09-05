@@ -1,0 +1,21 @@
+{
+  "name": "v2board-frontend",
+  "version": "1.0.0",
+  "description": "V2Board 前端分离主题",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python -m http.server 8000",
+    "build": "echo 'No build step required for static site'",
+    "deploy": "echo 'Deploy to Cloudflare Pages'"
+  },
+  "keywords": [
+    "v2board",
+    "frontend",
+    "static",
+    "cloudflare-pages"
+  ],
+  "author": "V2Board Frontend Team",
+  "license": "MIT",
+  "devDependencies": {},
+  "dependencies": {}
+}
